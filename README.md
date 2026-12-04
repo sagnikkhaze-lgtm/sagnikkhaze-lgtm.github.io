@@ -32,3 +32,4 @@ npm run preview
 ## Deployment
 
 Pushes to `main` automatically deploy to GitHub Pages via the included GitHub Actions workflow.
+ 
