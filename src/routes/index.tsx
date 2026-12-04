@@ -286,6 +286,7 @@ function Home() {
                     ["#projects", "Projects"],
                     ["#c-session", "C Session"],
                     ["#blog", "Blog"],
+                    ["/now", "Now"],
                     ["#contact", "Contact"],
                   ].map(([href, label]) => (
                     <li key={href}>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Github, ArrowDown } from "lucide-react";
+import { Github, ArrowDown, Clock } from "lucide-react";
 import { site } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { Reveal, RevealWords } from "@/components/Reveal";
@@ -140,6 +140,11 @@ export function Hero() {
               <Link href="#projects" className="w-full h-full">
                 <ArrowDown className="h-4 w-4 mr-2" aria-hidden="true" />
                 Explore Work
+              </Link>
+            </GlassButton>
+            <GlassButton variant="secondary" size="lg" asChild>
+              <Link to="/now" className="flex items-center gap-2">
+                <Clock className="h-4 w-4" /> Now
               </Link>
             </GlassButton>
             <GlassButton variant="secondary" size="lg" asChild>
