@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Mail, ArrowUp, Github, Terminal, BookOpen, Zap, Code2, Brain } from "lucide-react";
+import { Mail, ArrowUp, Github, Terminal, BookOpen, Zap, Code2, Brain, Calendar, BarChart2 } from "lucide-react";
 import { site } from "@/lib/site";
 import { Hero } from "@/components/Hero";
 import { Reveal, RevealWords } from "@/components/Reveal";
@@ -11,6 +11,8 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { BlogSection } from "@/components/BlogSection";
 import { Socials } from "@/components/Socials";
 import { GlassCard, Glass, Tag, Section, Container, GlassButton } from "@/components/ui/glass";
+import { GitHubHeatmap } from "@/components/GitHubHeatmap";
+import { SkillRadar } from "@/components/SkillRadar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,6 +93,23 @@ function Home() {
             </GlassCard>
           </Reveal>
         </div>
+      </Section>
+
+      {/* GitHub Heatmap & Skill Radar */}
+      <Section id="stats" narrow>
+        <Reveal>
+          <p className="rule-label mb-2">Stats</p>
+          <h2 className="mb-8 text-3xl md:text-4xl">
+            <RevealWords text="Code activity" delay={80} step={55} />
+            <br />
+            <RevealWords text="& skill breakdown" delay={140} step={55} className="text-brand" />
+          </h2>
+        </Reveal>
+
+        <Reveal delay={150} className="grid gap-6 lg:grid-cols-2">
+          <GitHubHeatmap />
+          <SkillRadar />
+        </Reveal>
       </Section>
 
       {/* Featured Projects — Bento Grid */}
