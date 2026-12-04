@@ -1,18 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, ArrowUp, Github, Terminal, BookOpen, Zap, Code2, Brain, Calendar, BarChart2 } from "lucide-react";
+import { Suspense, lazy } from "react";
 import { site } from "@/lib/site";
 import { Hero } from "@/components/Hero";
 import { Reveal, RevealWords } from "@/components/Reveal";
 import { repos } from "@/data/repos";
 import { cPrograms } from "@/data/cPrograms";
 import { ProjectsDeck } from "@/components/ProjectsDeck";
-import { CSession } from "@/components/CSession";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { BlogSection } from "@/components/BlogSection";
 import { Socials } from "@/components/Socials";
 import { GlassCard, Glass, Tag, Section, Container, GlassButton } from "@/components/ui/glass";
-import { GitHubHeatmap } from "@/components/GitHubHeatmap";
-import { SkillRadar } from "@/components/SkillRadar";
+
+// Lazy-loaded heavy components
+const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
+const GitHubHeatmap = lazy(() => import("@/components/GitHubHeatmap").then((m) => ({ default: m.GitHubHeatmap })));
+const SkillRadar = lazy(() => import("@/components/SkillRadar").then((m) => ({ default: m.SkillRadar })));
+
+function ComponentSkeleton({ className = "" }: { className?: string }) {
+  return (
+    <div className={`animate-pulse ${className}`}>
+      <div className="h-8 w-3/4 bg-muted rounded mb-4" />
+      <div className="h-4 w-1/2 bg-muted rounded mb-2" />
+      <div className="h-4 w-1/3 bg-muted rounded" />
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -107,8 +120,12 @@ function Home() {
         </Reveal>
 
         <Reveal delay={150} className="grid gap-6 lg:grid-cols-2">
-          <GitHubHeatmap />
-          <SkillRadar />
+          <Suspense fallback={<ComponentSkeleton className="h-[300px]" />}>
+            <GitHubHeatmap />
+          </Suspense>
+          <Suspense fallback={<ComponentSkeleton className="h-[300px]" />}>
+            <SkillRadar />
+          </Suspense>
         </Reveal>
       </Section>
 
@@ -222,7 +239,9 @@ function Home() {
           </h2>
         </Reveal>
         <Reveal delay={200}>
-          <CSession />
+          <Suspense fallback={<ComponentSkeleton className="h-[400px]" />}>
+            <CSession />
+          </Suspense>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/c-fundamentals" className="btn-primary">
               <Terminal className="h-4 w-4" /> Full Session

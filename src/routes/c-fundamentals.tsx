@@ -1,7 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Github } from "lucide-react";
-import { CSession } from "@/components/CSession";
+import { Suspense, lazy } from "react";
 import { cPrograms } from "@/data/cPrograms";
+
+const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
+
+function ComponentSkeleton({ className = "" }: { className?: string }) {
+  return (
+    <div className={`animate-pulse ${className}`}>
+      <div className="h-8 w-3/4 bg-muted rounded mb-4" />
+      <div className="h-4 w-1/2 bg-muted rounded mb-2" />
+      <div className="h-4 w-1/3 bg-muted rounded" />
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/c-fundamentals")({
   head: () => ({
@@ -9,8 +21,7 @@ export const Route = createFileRoute("/c-fundamentals")({
       { title: "C Fundamentals Session — Sagnik Nag" },
       {
         name: "description",
-        content:
-          "Run Sagnik Nag's C practice programs in a simulated terminal, or walk through the source, concepts and compile commands.",
+        content: "Run Sagnik Nag's C practice programs in a simulated terminal, or walk through the source, concepts and compile commands.",
       },
       { property: "og:title", content: "C Fundamentals Session — Sagnik Nag" },
       {
@@ -28,9 +39,9 @@ function CFundamentalsPage() {
       <div className="mx-auto max-w-6xl">
         <Link
           to="/"
-          className="snap-transition mb-8 inline-flex items-center gap-2 border border-border px-3 py-1.5 font-mono text-xs hover:border-border-strong"
+          className="btn-ghost mb-8"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-4 w-4" /> Back
         </Link>
 
         <p className="rule-label mb-2">C-practice-fundamentals</p>
@@ -40,13 +51,15 @@ function CFundamentalsPage() {
           original prompts and output; the rest are laid out with source, key concepts and the exact compile command.
         </p>
 
-        <CSession />
+        <Suspense fallback={<ComponentSkeleton className="h-[400px]" />}>
+          <CSession />
+        </Suspense>
 
         <a
           href="https://github.com/sagnikkhaze-lgtm/C-practice-fundamentals"
           target="_blank"
           rel="noreferrer"
-          className="snap-transition mt-4 inline-flex items-center gap-2 border border-border px-4 py-2 font-mono text-xs hover:border-border-strong"
+          className="btn-secondary mt-4"
         >
           <Github className="h-3.5 w-3.5" /> View the repository
         </a>

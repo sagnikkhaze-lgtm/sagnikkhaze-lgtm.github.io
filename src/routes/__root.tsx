@@ -6,7 +6,7 @@ import {
   useRouter,
   useLocation,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, Suspense, lazy, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { Crosshair } from "@/components/Crosshair";
@@ -14,7 +14,8 @@ import { DotsMenu } from "@/components/DotsMenu";
 import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import { GlassButton } from "@/components/ui/glass";
-import { AIChat } from "@/components/AIChat";
+
+const AIChat = lazy(() => import("@/components/AIChat").then((m) => ({ default: m.AIChat })));
 
 function NotFoundComponent() {
   return (
@@ -149,7 +150,9 @@ function RootContent() {
           <Crosshair />
           <DotsMenu />
           <ScrollProgress />
-          <AIChat />
+          <Suspense fallback={null}>
+            <AIChat />
+          </Suspense>
           <div className="noise-overlay" aria-hidden="true" />
           {/* Page transition: re-mount on route change triggers CSS animation */}
           <div key={pathname} className="animate-fade-slide-up min-h-screen">
