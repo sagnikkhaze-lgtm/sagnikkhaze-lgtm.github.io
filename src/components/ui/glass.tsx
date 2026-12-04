@@ -1,4 +1,4 @@
-import { forwardRef, HTMLAttributes, ReactNode } from "react";
+import { forwardRef, HTMLAttributes, ReactNode, Slot } from "react";
 import { cn } from "@/lib/utils";
 
 export interface GlassProps extends HTMLAttributes<HTMLDivElement> {
@@ -57,11 +57,12 @@ export interface GlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonE
   variant?: "primary" | "secondary" | "ghost" | "outline";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
+  asChild?: boolean;
   children: ReactNode;
 }
 
 export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
-  ({ className, variant = "primary", size = "md", loading = false, children, disabled, ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", loading = false, asChild = false, children, disabled, ...props }, ref) => {
     const variants = {
       primary: "btn-primary",
       secondary: "btn-secondary",
@@ -75,8 +76,10 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
       lg: "px-6 py-3 text-[0.8125rem]",
     };
 
+    const Comp = asChild ? Slot : "button";
+
     return (
-      <button
+      <Comp
         ref={ref}
         className={cn("btn", variants[variant], sizes[size], className)}
         disabled={disabled || loading}
@@ -106,7 +109,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
           </svg>
         )}
         {children}
-      </button>
+      </Comp>
     );
   }
 );

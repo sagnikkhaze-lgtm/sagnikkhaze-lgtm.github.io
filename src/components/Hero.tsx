@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Github } from "lucide-react";
+import { Github, ArrowDown } from "lucide-react";
 import { site } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { Reveal, RevealWords } from "@/components/Reveal";
 import { useScrollY } from "@/components/ScrollProgress";
+import { GlassButton, Tag, GlassCard } from "@/components/ui/glass";
 
 function useTypewriter(text: string, speed = 45, startDelay = 800) {
   const [display, setDisplay] = useState("");
@@ -28,17 +29,29 @@ function useTypewriter(text: string, speed = 45, startDelay = 800) {
   return { display, done: display.length === text.length };
 }
 
-function FloatingShape({
+function FloatingOrb({
   className,
   delay = "0s",
+  color = "brand",
 }: {
   className: string;
   delay?: string;
+  color?: "brand" | "accent" | "muted";
 }) {
+  const colors = {
+    brand: "from-brand/20 via-brand/5 to-transparent",
+    accent: "from-accent/20 via-accent/5 to-transparent",
+    muted: "from-muted-foreground/10 via-transparent to-transparent",
+  };
+
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute -z-10 border border-border opacity-20 ${className}`}
+      className={`
+        pointer-events-none absolute -z-10 rounded-full 
+        bg-gradient-to-br ${colors[color]}
+        blur-3xl opacity-60 ${className}
+      `}
       style={{ animationDelay: delay }}
     />
   );
@@ -46,109 +59,117 @@ function FloatingShape({
 
 export function Hero() {
   const scrollY = useScrollY();
-  const fade = Math.max(0, 1 - scrollY / 520);
+  const fade = Math.max(0, 1 - scrollY / 600);
   const { display: roleText, done: typeDone } = useTypewriter(site.role);
 
   return (
-    <header className="relative overflow-hidden border-b border-border px-5 py-16 md:px-10 md:py-40">
-      {/* Parallax grid backdrop */}
-      <div
-        aria-hidden
-        className="grid-backdrop pointer-events-none absolute inset-0 -z-10"
-        style={{ transform: `translate3d(0, ${scrollY * 0.18}px, 0)`, opacity: 0.9 }}
-      />
-
-      {/* Floating geometric shapes */}
-      <FloatingShape
-        className="animate-float right-[-3rem] top-10 h-[420px] w-[420px] rounded-full"
+    <header className="relative overflow-hidden border-b border-border min-h-[90vh] flex items-center">
+      {/* Atmospheric orbs */}
+      <FloatingOrb
+        className="top-1/4 right-10 h-96 w-96 md:h-[500px] md:w-[500px] animate-float"
         delay="0s"
+        color="brand"
       />
-      <FloatingShape
-        className="animate-float-slow left-[-5rem] bottom-20 h-64 w-64 rotate-45"
+      <FloatingOrb
+        className="bottom-1/4 left-10 h-64 w-64 md:h-80 md:w-80 animate-float-slow"
         delay="2s"
+        color="accent"
       />
-      <FloatingShape
-        className="animate-float right-[15%] bottom-10 h-32 w-32 rounded-full"
+      <FloatingOrb
+        className="top-1/2 left-1/4 h-48 w-48 animate-float"
         delay="4s"
+        color="muted"
       />
 
-      {/* Decorative diagonal line */}
+      {/* Subtle grid pattern */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -z-10 left-[10%] top-0 h-full w-px bg-gradient-to-b from-transparent via-border-strong/30 to-transparent"
-        style={{ transform: `translate3d(0, ${scrollY * -0.1}px, 0)` }}
+        className="pointer-events-none absolute inset-0 -z-10 opacity-30"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)
+          `,
+          backgroundSize: "80px 80px",
+          transform: `translate3d(0, ${scrollY * 0.1}px, 0)`,
+        }}
       />
 
-      <div
-        className="mx-auto max-w-6xl"
-        style={{ opacity: fade, transform: `translate3d(0, ${scrollY * 0.08}px, 0)` }}
-      >
-        <Reveal direction="down" duration={520}>
-          <p className="rule-label mb-4">{site.college}</p>
-        </Reveal>
+      <Container narrow>
+        <div
+          className="w-full py-16 md:py-24"
+          style={{ opacity: fade, transform: `translate3d(0, ${scrollY * 0.05}px, 0)` }}
+        >
+          <Reveal direction="up" duration={600}>
+            <div className="flex items-center gap-3 mb-6">
+              <Tag>Software Developer</Tag>
+              <Tag variant="outline">{site.college}</Tag>
+            </div>
+          </Reveal>
 
-        <h1 className="text-4xl font-bold leading-[0.95] md:text-8xl">
-          <RevealWords text="SAGNIK" className="block" />
-          <RevealWords text="NAG" className="block" delay={120} />
-        </h1>
+          <Reveal direction="up" duration={600} delay={100}>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight">
+              <RevealWords text="SAGNIK" className="block" />
+              <RevealWords text="NAG" className="block" delay={120} />
+            </h1>
+          </Reveal>
 
-        <Reveal delay={260} className="mt-6 max-w-xl">
-          <p className="text-base text-muted-foreground md:text-lg font-mono">
-            <span>{roleText}</span>
-            <span
-              className={`inline-block w-[2px] h-[1.1em] ml-0.5 align-text-bottom ${typeDone ? "animate-pulse" : ""}`}
-              style={{
-                backgroundColor: "var(--color-foreground)",
-                animation: typeDone ? undefined : "blinkCaret 0.75s step-end infinite",
-              }}
-            />
-          </p>
-        </Reveal>
+          <Reveal direction="up" duration={600} delay={200} className="mt-8 max-w-2xl">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-mono">
+              <span>{roleText}</span>
+              <span
+                className={`inline-block w-[2px] h-[1.1em] ml-1 align-text-bottom ${typeDone ? "animate-pulse" : ""}`}
+                style={{
+                  backgroundColor: "var(--color-brand)",
+                  animation: typeDone ? undefined : "blinkCaret 0.75s step-end infinite",
+                }}
+              />
+            </p>
+          </Reveal>
 
-        <ul className="mt-8 flex w-fit flex-wrap gap-px border border-border bg-border">
-          {site.stack.map((s, i) => (
-            <Reveal
-              key={s}
-              as="li"
-              direction="up"
-              delay={340 + i * 60}
-              duration={480}
-              className="bg-background px-4 py-2 font-mono text-xs uppercase tracking-wider"
+          <Reveal direction="up" duration={600} delay={300} className="mt-10 flex flex-wrap gap-2">
+            {site.stack.map((s, i) => (
+              <Tag key={s} className="animate-in animate-in-delay-1">
+                {s}
+              </Tag>
+            ))}
+          </Reveal>
+
+          <Reveal direction="up" duration={600} delay={400} className="mt-10 flex flex-wrap gap-3">
+            <GlassButton size="lg" asChild>
+              <Link href="#projects" className="w-full h-full">
+                <ArrowDown className="h-4 w-4 mr-2" aria-hidden="true" />
+                Explore Work
+              </Link>
+            </GlassButton>
+            <GlassButton variant="secondary" size="lg" asChild>
+              <a href={site.github} target="_blank" rel="noreferrer" className="flex items-center gap-2">
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+            </GlassButton>
+          </Reveal>
+
+          <Reveal direction="up" duration={600} delay={500} className="mt-12">
+            <Socials />
+          </Reveal>
+
+          {/* Scroll indicator */}
+          <Reveal delay={800} className="mt-16">
+            <button
+              type="button"
+              onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+              className="btn-ghost flex items-center gap-2 text-muted-foreground hover:text-foreground group"
+              aria-label="Scroll to about"
             >
-              {s}
-            </Reveal>
-          ))}
-        </ul>
-
-        <Reveal delay={620} className="mt-10 flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            className="snap-transition border border-foreground bg-foreground px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-background hover:bg-background hover:text-foreground"
-          >
-            View projects
-          </a>
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            className="snap-transition inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-xs uppercase tracking-wider hover:border-border-strong"
-          >
-            <Github className="h-4 w-4" /> GitHub
-          </a>
-        </Reveal>
-
-        <Reveal delay={720}>
-          <Socials className="mt-10" />
-        </Reveal>
-      </div>
-
-      <div
-        aria-hidden
-        className="mt-20 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
-        style={{ opacity: fade }}
-      >
-        <span className="h-px w-10 animate-pulse bg-border-strong" /> Scroll
-      </div>
+              <span className="font-mono text-xs uppercase tracking-wider">Scroll</span>
+              <ArrowDown
+                className="h-4 w-4 transition-transform group-hover:translate-y-1"
+                aria-hidden="true"
+              />
+            </button>
+          </Reveal>
+        </div>
+      </Container>
     </header>
   );
 }
