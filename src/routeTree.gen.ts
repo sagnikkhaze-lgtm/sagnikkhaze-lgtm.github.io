@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CFundamentalsRouteImport } from './routes/c-fundamentals'
+import { Route as NowRouteImport } from './routes/now'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects/$projectId'
@@ -29,6 +30,11 @@ const BlogRoute = BlogRouteImport.update({
 const CFundamentalsRoute = CFundamentalsRouteImport.update({
   id: '/c-fundamentals',
   path: '/c-fundamentals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NowRoute = NowRouteImport.update({
+  id: '/now',
+  path: '/now',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/c-fundamentals': typeof CFundamentalsRoute
+  '/now': typeof NowRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/c-fundamentals': typeof CFundamentalsRoute
+  '/now': typeof NowRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/c-fundamentals': typeof CFundamentalsRoute
+  '/now': typeof NowRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/c-fundamentals'
+    | '/now'
     | '/projects'
     | '/blog/$slug'
     | '/projects/$projectId'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/c-fundamentals'
+    | '/now'
     | '/projects'
     | '/blog/$slug'
     | '/projects/$projectId'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/c-fundamentals'
+    | '/now'
     | '/projects'
     | '/blog/$slug'
     | '/projects/$projectId'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
   CFundamentalsRoute: typeof CFundamentalsRoute
+  NowRoute: typeof NowRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
 }
 
@@ -127,6 +140,13 @@ declare module '@tanstack/react-router' {
       path: '/c-fundamentals'
       fullPath: '/c-fundamentals'
       preLoaderRoute: typeof CFundamentalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/now': {
+      id: '/now'
+      path: '/now'
+      fullPath: '/now'
+      preLoaderRoute: typeof NowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
   CFundamentalsRoute: CFundamentalsRoute,
+  NowRoute: NowRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
