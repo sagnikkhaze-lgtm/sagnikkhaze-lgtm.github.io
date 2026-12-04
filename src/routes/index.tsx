@@ -10,7 +10,7 @@ import { ProjectsDeck } from "@/components/ProjectsDeck";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { BlogSection } from "@/components/BlogSection";
 import { Socials } from "@/components/Socials";
-import { GlassCard, Glass, Tag, Section, Container, GlassButton } from "@/components/ui/glass";
+import { GlassCard, Glass, Tag, Section, Container, GlassButton, BentoGrid, BentoItem } from "@/components/ui/glass";
 
 // Lazy-loaded heavy components
 const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
