@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
-import { db } from "@/lib/firebase";
+import { db, isFirebaseEnabled } from "@/lib/firebase";
 import { doc, getDoc, setDoc, increment } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 
@@ -24,12 +24,17 @@ export function LikeButton({ itemId, className }: { itemId: string; className?: 
     let active = true;
     setLiked(likedSet().has(itemId));
 
-    const docRef = doc(db, "likes", itemId);
-    getDoc(docRef).then((snap) => {
-      if (active) {
-        setCount(snap.exists() ? (snap.data()["count"] as number) ?? 0 : 0);
-      }
-    });
+    if (isFirebaseEnabled && db) {
+      const docRef = doc(db, "likes", itemId);
+      getDoc(docRef).then((snap) => {
+        if (active) {
+          setCount(snap.exists() ? (snap.data()["count"] as number) ?? 0 : 0);
+        }
+      });
+    } else {
+      // No Firebase — show local-only count (0) or stored local count
+      setCount(0);
+    }
 
     return () => {
       active = false;
@@ -46,14 +51,15 @@ export function LikeButton({ itemId, className }: { itemId: string; className?: 
     set.add(itemId);
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
 
-    try {
-      const docRef = doc(db, "likes", itemId);
-      await setDoc(docRef, { count: increment(1) }, { merge: true });
-      // Re-read to get the server-authoritative count
-      const snap = await getDoc(docRef);
-      if (snap.exists()) setCount((snap.data()["count"] as number) ?? 0);
-    } catch {
-      // Silently fail — optimistic UI already updated
+    if (isFirebaseEnabled && db) {
+      try {
+        const docRef = doc(db, "likes", itemId);
+        await setDoc(docRef, { count: increment(1) }, { merge: true });
+        const snap = await getDoc(docRef);
+        if (snap.exists()) setCount((snap.data()["count"] as number) ?? 0);
+      } catch {
+        // Silently fail — optimistic UI already updated
+      }
     }
     setBusy(false);
   }

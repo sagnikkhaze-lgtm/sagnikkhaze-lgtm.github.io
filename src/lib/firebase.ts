@@ -1,4 +1,4 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -10,5 +10,28 @@ const firebaseConfig = {
   appId: import.meta.env["VITE_FIREBASE_APP_ID"] ?? "",
 };
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+// Check if all required config values are present
+const hasFirebaseConfig = 
+  firebaseConfig.apiKey &&
+  firebaseConfig.authDomain &&
+  firebaseConfig.projectId &&
+  firebaseConfig.storageBucket &&
+  firebaseConfig.messagingSenderId &&
+  firebaseConfig.appId;
+
+let db: ReturnType<typeof getFirestore> | null = null;
+
+if (hasFirebaseConfig) {
+  try {
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } catch (error) {
+    console.warn("Firebase initialization failed:", error);
+    db = null;
+  }
+} else {
+  console.log("Firebase config not found — running without Firebase (enquiries & likes disabled)");
+}
+
+export { db };
+export const isFirebaseEnabled = !!db;
