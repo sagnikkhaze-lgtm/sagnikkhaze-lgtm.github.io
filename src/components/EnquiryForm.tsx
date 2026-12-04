@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { db, isFirebaseEnabled } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { useEnquiry } from "./EnquiryProvider";
 import { site } from "@/lib/site";
 
@@ -28,32 +26,15 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
     setSending(true);
     const finalSubject = subject.trim() || "General enquiry";
 
-    // Try Firebase first if enabled
-    if (isFirebaseEnabled && db) {
-      try {
-        await addDoc(collection(db, "enquiries"), {
-          name: name.trim(),
-          email: email.trim(),
-          subject: finalSubject,
-          message: message.trim(),
-          createdAt: serverTimestamp(),
-        });
-        toast.success("Enquiry sent. Sagnik will get back to you.");
-        setName("");
-        setEmail("");
-        setMessage("");
-      } catch {
-        toast.error("Could not save to database. Opening your mail app instead.");
-      }
-    } else {
-      toast.info("Opening your mail app to send enquiry...");
-    }
-
-    setSending(false);
-
-    // Always open mailto as backup
+    // Always open mailto
     const body = `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`;
+
+    toast.success("Opening your mail app to send enquiry...");
+    setName("");
+    setEmail("");
+    setMessage("");
+    setSending(false);
   }
 
   return (
@@ -121,7 +102,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         {sending ? "Sending…" : "Send enquiry"}
       </button>
       <p className="font-mono text-[11px] text-muted-foreground">
-        Goes to {site.email}. Your mail app opens with the same message as a backup.
+        Opens your mail app to send to {site.email}.
       </p>
     </form>
   );
