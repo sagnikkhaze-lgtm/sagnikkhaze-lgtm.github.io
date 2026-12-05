@@ -15,7 +15,7 @@ import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import { GlassButton } from "@/components/ui/glass";
 
-import { AIChat } from "@/components/AIChat";
+
 // Force AIChat to be included in bundle
 // Force AIChat inclusion - side effect
 import("@/components/AIChat").then(m => { window.__AIChat = m.AIChat; });
@@ -154,8 +154,7 @@ function RootContent() {
           <DotsMenu />
           <ScrollProgress />
 
-            <AIChat />
-          
+                      
           <div className="noise-overlay" aria-hidden="true" />
           {/* Page transition: re-mount on route change triggers CSS animation */}
           <div key={pathname} className="animate-fade-slide-up min-h-screen">

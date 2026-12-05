@@ -15,7 +15,7 @@ import { GlassCard, Glass, Tag, Section, GlassButton, BentoGrid, BentoItem } fro
 // Lazy-loaded heavy components
 const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
 const GitHubHeatmap = lazy(() => import("@/components/GitHubHeatmap").then((m) => ({ default: m.GitHubHeatmap })));
-const SkillRadar = lazy(() => import("@/components/SkillRadar").then((m) => ({ default: m.SkillRadar })));
+
 
 function ComponentSkeleton({ className = "" }: { className?: string }) {
   return (
@@ -124,8 +124,7 @@ function Home() {
             <GitHubHeatmap />
           </Suspense>
           <Suspense fallback={<ComponentSkeleton className="h-[300px]" />}>
-            <SkillRadar />
-          </Suspense>
+                      </Suspense>
         </Reveal>
       </Section>
 
