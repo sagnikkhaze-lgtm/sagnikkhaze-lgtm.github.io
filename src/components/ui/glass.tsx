@@ -77,10 +77,23 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
       lg: "px-6 py-3 text-[0.8125rem]",
     };
 
-    const Comp = asChild ? Slot : "button";
+    // When asChild is true, we can't use Slot with multiple children (loading + children)
+    // So we render the loading state differently when asChild is true
+    if (asChild) {
+      return (
+        <Slot
+          ref={ref}
+          className={cn("btn", variants[variant], sizes[size], className)}
+          disabled={disabled || loading}
+          {...props}
+        >
+          {children}
+        </Slot>
+      );
+    }
 
     return (
-      <Comp
+      <button
         ref={ref}
         className={cn("btn", variants[variant], sizes[size], className)}
         disabled={disabled || loading}
@@ -110,7 +123,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
           </svg>
         )}
         {children}
-      </Comp>
+      </button>
     );
   }
 );
