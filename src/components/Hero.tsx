@@ -95,7 +95,7 @@ export function Hero() {
         }}
       />
 
-      <Container narrow>
+      <div className="container-narrow">
         <div
           className="w-full py-16 md:py-24"
           style={{ opacity: fade, transform: `translate3d(0, ${scrollY * 0.05}px, 0)` }}
@@ -174,7 +174,7 @@ export function Hero() {
             </button>
           </Reveal>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }
