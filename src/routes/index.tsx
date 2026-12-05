@@ -11,6 +11,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { BlogSection } from "@/components/BlogSection";
 import { Socials } from "@/components/Socials";
 import { GlassCard, Glass, Tag, Section, GlassButton, BentoGrid, BentoItem } from "@/components/ui/glass";
+import { SkillRadar } from "@/components/SkillRadar";
 
 // Lazy-loaded heavy components
 const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
