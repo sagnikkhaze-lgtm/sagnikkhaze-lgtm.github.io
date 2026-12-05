@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, ArrowDown, Clock } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { site } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { Reveal, RevealWords } from "@/components/Reveal";
