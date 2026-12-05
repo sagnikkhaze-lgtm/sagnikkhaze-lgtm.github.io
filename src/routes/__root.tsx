@@ -6,7 +6,7 @@ import {
   useRouter,
   useLocation,
 } from "@tanstack/react-router";
-import { useEffect, useState, Suspense, lazy, type ReactNode } from "react";
+import { useEffect, useState, Suspense, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { Crosshair } from "@/components/Crosshair";
@@ -15,7 +15,7 @@ import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import { GlassButton } from "@/components/ui/glass";
 
-const AIChat = lazy(() => import("@/components/AIChat").then((m) => ({ default: m.AIChat })));
+import { AIChat } from "@/components/AIChat";
 
 function NotFoundComponent() {
   return (
