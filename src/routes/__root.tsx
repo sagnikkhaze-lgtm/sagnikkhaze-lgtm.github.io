@@ -6,7 +6,7 @@ import {
   useRouter,
   useLocation,
 } from "@tanstack/react-router";
-import { useEffect, useState, Suspense, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { Crosshair } from "@/components/Crosshair";
@@ -150,9 +150,9 @@ function RootContent() {
           <Crosshair />
           <DotsMenu />
           <ScrollProgress />
-          <Suspense fallback={null}>
+
             <AIChat />
-          </Suspense>
+          
           <div className="noise-overlay" aria-hidden="true" />
           {/* Page transition: re-mount on route change triggers CSS animation */}
           <div key={pathname} className="animate-fade-slide-up min-h-screen">
