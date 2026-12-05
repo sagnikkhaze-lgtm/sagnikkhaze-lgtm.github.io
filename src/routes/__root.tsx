@@ -17,7 +17,8 @@ import { GlassButton } from "@/components/ui/glass";
 
 import { AIChat } from "@/components/AIChat";
 // Force AIChat to be included in bundle
-const _AIChat = AIChat;
+// Force AIChat inclusion - side effect
+import("@/components/AIChat").then(m => { window.__AIChat = m.AIChat; });
 
 function NotFoundComponent() {
   return (
