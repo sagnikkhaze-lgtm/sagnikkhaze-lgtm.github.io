@@ -138,10 +138,10 @@ export function Hero() {
 
           <Reveal direction="up" duration={600} delay={400} className="mt-10 flex flex-wrap gap-3">
             <GlassButton size="lg" asChild>
-              <Link href="#projects" className="w-full h-full">
+              <a href="#projects" className="w-full h-full">
                 <ArrowDown className="h-4 w-4 mr-2" aria-hidden="true" />
                 Explore Work
-              </Link>
+              </a>
             </GlassButton>
             <GlassButton variant="secondary" size="lg" asChild>
               <Link to="/now" className="flex items-center gap-2">
