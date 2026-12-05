@@ -1,7 +1,7 @@
 {
   "name": "sagnik-portfolio",
   "private": true,
-  "sideEffects": false,
+  "sideEffects": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
