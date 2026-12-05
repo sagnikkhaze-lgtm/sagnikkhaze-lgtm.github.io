@@ -10,7 +10,7 @@ import { ProjectsDeck } from "@/components/ProjectsDeck";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { BlogSection } from "@/components/BlogSection";
 import { Socials } from "@/components/Socials";
-import { GlassCard, Glass, Tag, Section, Container, GlassButton, BentoGrid, BentoItem } from "@/components/ui/glass";
+import { GlassCard, Glass, Tag, Section, GlassButton, BentoGrid, BentoItem } from "@/components/ui/glass";
 
 // Lazy-loaded heavy components
 const CSession = lazy(() => import("@/components/CSession").then((m) => ({ default: m.CSession })));
@@ -303,7 +303,7 @@ function Home() {
 
       {/* Footer */}
       <footer className="border-t border-border py-12">
-        <Container narrow>
+        <div className="container-narrow">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="font-mono text-sm font-bold">{site.name}</p>
@@ -351,7 +351,7 @@ function Home() {
           <div className="mt-8 pt-8 border-t border-border">
             <Socials />
           </div>
-        </Container>
+        </div>
       </footer>
     </main>
   );

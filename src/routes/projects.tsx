@@ -6,7 +6,7 @@ import { Markdown } from "@/components/Markdown";
 import { LikeButton } from "@/components/LikeButton";
 import { useEnquiry } from "@/components/EnquiryProvider";
 import { Reveal } from "@/components/Reveal";
-import { GlassCard, GlassButton, Tag, Section, Container, BentoGrid, BentoItem } from "@/components/ui/glass";
+import { GlassCard, GlassButton, Tag, Section, BentoGrid, BentoItem } from "@/components/ui/glass";
 
 export const Route = createFileRoute("/projects")({
   validateSearch: (search) => ({
@@ -61,7 +61,7 @@ function ProjectsPage() {
 
   return (
     <main className="min-h-screen py-16">
-      <Container narrow>
+      <div className="container-narrow">
         <Reveal>
           <Link to="/" className="btn-ghost mb-8">
             <ArrowLeft className="h-4 w-4" /> Back
@@ -163,7 +163,7 @@ function ProjectsPage() {
             )}
           </>
         )}
-      </Container>
+      </div>
     </main>
   );
 }

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Clock, Calendar, MapPin, Code2, BookOpen, Brain, Coffee, Music, Gamepad2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/Reveal";
-import { GlassCard, GlassButton, Tag, Section, Container } from "@/components/ui/glass";
+import { GlassCard, GlassButton, Tag, Section } from "@/components/ui/glass";
 import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/now")({
@@ -83,7 +83,7 @@ function NowPage() {
 
   return (
     <main className="min-h-screen py-16 font-mono">
-      <Container narrow>
+      <div className="container-narrow">
         {/* Header */}
         <Reveal className="mb-12">
           <Link to="/" className="btn-ghost mb-6">
@@ -149,7 +149,7 @@ function NowPage() {
             </p>
           </GlassCard>
         </Reveal>
-      </Container>
+      </div>
     </main>
   );
 }

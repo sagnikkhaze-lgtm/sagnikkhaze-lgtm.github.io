@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Clock, FileText, ArrowRight } from "lucide-react";
 import { useBlogPosts } from "@/lib/useGithub";
 import { Reveal } from "@/components/Reveal";
-import { GlassCard, GlassButton, Tag, Section, Container, Glass } from "@/components/ui/glass";
+import { GlassCard, GlassButton, Tag, Section, Glass } from "@/components/ui/glass";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -24,7 +24,7 @@ function BlogPage() {
 
   return (
     <main className="min-h-screen py-16">
-      <Container narrow>
+      <div className="container-narrow">
         <Reveal>
           <Link to="/" className="btn-ghost mb-8">
             <ArrowLeft className="h-4 w-4" /> Home
@@ -94,7 +94,7 @@ function BlogPage() {
             </div>
           </GlassCard>
         </Reveal>
-      </Container>
+      </div>
     </main>
   );
 }

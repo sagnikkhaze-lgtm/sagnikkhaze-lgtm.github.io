@@ -3,7 +3,7 @@ import { ArrowLeft, Calendar, Clock, ArrowRight, Github, Share2 } from "lucide-r
 import { useBlogPosts } from "@/lib/useGithub";
 import { Markdown } from "@/components/Markdown";
 import { Reveal, RevealWords } from "@/components/Reveal";
-import { GlassCard, GlassButton, Tag, Section, Container, Glass } from "@/components/ui/glass";
+import { GlassCard, GlassButton, Tag, Section, Glass } from "@/components/ui/glass";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -46,7 +46,7 @@ function BlogPostPage() {
 
   return (
     <main className="min-h-screen py-16">
-      <Container narrow>
+      <div className="container-narrow">
         <Reveal>
           <Link to="/blog" className="btn-ghost mb-8">
             <ArrowLeft className="h-4 w-4" /> All Posts
@@ -118,7 +118,7 @@ function BlogPostPage() {
             </div>
           </Reveal>
         </article>
-      </Container>
+      </div>
     </main>
   );
 }

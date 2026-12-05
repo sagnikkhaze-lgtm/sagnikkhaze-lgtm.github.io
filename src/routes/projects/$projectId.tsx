@@ -5,7 +5,7 @@ import { Markdown } from "@/components/Markdown";
 import { LikeButton } from "@/components/LikeButton";
 import { useEnquiry } from "@/components/EnquiryProvider";
 import { Reveal, RevealWords } from "@/components/Reveal";
-import { GlassCard, GlassButton, Tag, Section, Container } from "@/components/ui/glass";
+import { GlassCard, GlassButton, Tag, Section } from "@/components/ui/glass";
 
 export const Route = createFileRoute("/projects/$projectId")({
   loader: async ({ params }) => {
@@ -48,7 +48,7 @@ function ProjectCaseStudy() {
 
   return (
     <main className="min-h-screen py-16">
-      <Container narrow>
+      <div className="container-narrow">
         <Reveal>
           <Link to="/projects" className="btn-ghost mb-8">
             <ArrowLeft className="h-4 w-4" /> All Projects
@@ -139,7 +139,7 @@ function ProjectCaseStudy() {
             </GlassCard>
           </Section>
         </Reveal>
-      </Container>
+      </div>
     </main>
   );
 }
